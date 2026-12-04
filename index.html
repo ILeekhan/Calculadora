@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculadora Pro: calculadora web com histórico, tema claro/escuro, papéis de parede e suporte a teclado.">
-    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Calculadora Pro: calculadora web com histórico, tema claro/escuro, capas ilustradas e suporte a teclado.">
+    <meta name="theme-color" content="#0f1117">
     <title>Calculadora Pro</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
     <link rel="stylesheet" href="style.css">
@@ -13,70 +13,86 @@
 
 <body>
 
-    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
-
-    <div class="layout">
-
-    <figure class="art" id="art" aria-hidden="true">
-        <img id="artImg" src="images/nezuko3.jpg" alt="">
-    </figure>
+    <div class="backdrop" aria-hidden="true"></div>
 
     <main class="calculator" aria-label="Calculadora">
 
-        <header class="top">
-            <h1>Calculadora Pro</h1>
+        <!-- CAPA: a arte fica dentro da própria calculadora -->
+        <section class="cover">
 
-            <div class="top-actions">
-                <button type="button" class="icon-btn" id="wallpaperBtn" title="Trocar papel de parede" aria-label="Trocar papel de parede">🖼️</button>
-                <button type="button" class="icon-btn" id="themeBtn" title="Alternar tema" aria-label="Alternar tema claro ou escuro">🌙</button>
+            <header class="top">
+                <h1>Calculadora <span>Pro</span></h1>
+
+                <div class="top-actions">
+                    <button type="button" class="icon-btn" id="historyBtn" title="Histórico" aria-label="Abrir histórico" aria-expanded="false" aria-controls="historyPanel">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="wallpaperBtn" title="Trocar capa" aria-label="Trocar capa">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5.5-5.5L6 20"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="themeBtn" title="Alternar tema" aria-label="Alternar tema claro ou escuro">
+                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="screen" aria-live="polite">
+                <div id="expression" class="expression"></div>
+                <output id="display" class="display">0</output>
+                <div id="preview" class="preview"></div>
             </div>
-        </header>
 
-        <section class="screen" aria-live="polite">
-            <div id="expression" class="expression"></div>
-            <output id="display" class="display">0</output>
-            <div id="preview" class="preview"></div>
         </section>
 
-        <div class="buttons">
-            <button type="button" class="key fn" data-action="clear" aria-label="Limpar">C</button>
-            <button type="button" class="key fn" data-action="backspace" aria-label="Apagar último">⌫</button>
-            <button type="button" class="key fn" data-action="percent" aria-label="Porcentagem">%</button>
-            <button type="button" class="key op" data-value="/" aria-label="Dividir">÷</button>
+        <!-- TECLADO + HISTÓRICO (o histórico desliza por cima do teclado) -->
+        <section class="keypad-area">
 
-            <button type="button" class="key" data-value="7">7</button>
-            <button type="button" class="key" data-value="8">8</button>
-            <button type="button" class="key" data-value="9">9</button>
-            <button type="button" class="key op" data-value="*" aria-label="Multiplicar">×</button>
+            <div class="buttons">
+                <button type="button" class="key fn" data-action="clear" aria-label="Limpar">C</button>
+                <button type="button" class="key fn" data-action="backspace" aria-label="Apagar último">⌫</button>
+                <button type="button" class="key fn" data-action="percent" aria-label="Porcentagem">%</button>
+                <button type="button" class="key op" data-value="/" aria-label="Dividir">÷</button>
 
-            <button type="button" class="key" data-value="4">4</button>
-            <button type="button" class="key" data-value="5">5</button>
-            <button type="button" class="key" data-value="6">6</button>
-            <button type="button" class="key op" data-value="-" aria-label="Subtrair">−</button>
+                <button type="button" class="key" data-value="7">7</button>
+                <button type="button" class="key" data-value="8">8</button>
+                <button type="button" class="key" data-value="9">9</button>
+                <button type="button" class="key op" data-value="*" aria-label="Multiplicar">×</button>
 
-            <button type="button" class="key" data-value="1">1</button>
-            <button type="button" class="key" data-value="2">2</button>
-            <button type="button" class="key" data-value="3">3</button>
-            <button type="button" class="key op" data-value="+" aria-label="Somar">+</button>
+                <button type="button" class="key" data-value="4">4</button>
+                <button type="button" class="key" data-value="5">5</button>
+                <button type="button" class="key" data-value="6">6</button>
+                <button type="button" class="key op" data-value="-" aria-label="Subtrair">−</button>
 
-            <button type="button" class="key fn" data-action="sqrt" aria-label="Raiz quadrada">√</button>
-            <button type="button" class="key" data-value="0">0</button>
-            <button type="button" class="key" data-value="." aria-label="Vírgula decimal">,</button>
-            <button type="button" class="key equals" data-action="equals" aria-label="Igual">=</button>
-        </div>
+                <button type="button" class="key" data-value="1">1</button>
+                <button type="button" class="key" data-value="2">2</button>
+                <button type="button" class="key" data-value="3">3</button>
+                <button type="button" class="key op" data-value="+" aria-label="Somar">+</button>
 
-        <section class="history">
-            <div class="history-header">
-                <h2>Histórico</h2>
-                <button type="button" class="link-btn" id="clearHistory">Limpar</button>
+                <button type="button" class="key fn" data-action="sqrt" aria-label="Raiz quadrada">√</button>
+                <button type="button" class="key" data-value="0">0</button>
+                <button type="button" class="key" data-value="." aria-label="Vírgula decimal">,</button>
+                <button type="button" class="key equals" data-action="equals" aria-label="Igual">=</button>
             </div>
-            <ul id="historyList"></ul>
-            <p class="history-empty" id="historyEmpty">Nenhuma conta ainda. Clique numa conta para reutilizar o resultado.</p>
+
+            <section class="history" id="historyPanel" aria-label="Histórico" inert>
+                <div class="history-header">
+                    <h2>Histórico</h2>
+                    <div class="history-actions">
+                        <button type="button" class="link-btn" id="clearHistory">Limpar</button>
+                        <button type="button" class="link-btn" id="closeHistory" aria-label="Fechar histórico">Fechar</button>
+                    </div>
+                </div>
+                <ul id="historyList"></ul>
+                <p class="history-empty" id="historyEmpty">Nenhuma conta ainda.<br>Clique numa conta para reutilizar o resultado.</p>
+            </section>
+
         </section>
+
+        <!-- indicador de capas -->
+        <nav class="dots" id="dots" aria-label="Escolher capa"></nav>
 
     </main>
-
-    </div>
 
     <div class="toast" id="toast" role="status"></div>
 

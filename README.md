@@ -17,13 +17,17 @@ Acesse o projeto online:
 | ![Calculadora antes da melhoria](docs/screenshots/antes-desktop.png) | ![Calculadora depois da melhoria](docs/screenshots/depois-desktop.png) |
 | ![Antes no celular](docs/screenshots/antes-mobile.png) | ![Depois no celular](docs/screenshots/depois-mobile.png) |
 
-Tema claro com outro papel de parede:
+### As 5 capas
 
-![Tema claro](docs/screenshots/depois-tema-claro.png)
+A arte fica dentro da própria calculadora, como uma capa, e a cor dos botões muda junto com ela:
 
-Os outros papéis de parede (botão 🖼️):
+![As cinco capas](docs/screenshots/depois-capas.png)
 
-![Papéis de parede](docs/screenshots/depois-papeis-de-parede.png)
+### Tema claro e histórico
+
+| Tema claro | Histórico aberto |
+| --- | --- |
+| ![Tema claro](docs/screenshots/depois-tema-claro.png) | ![Histórico](docs/screenshots/depois-historico.png) |
 
 ## O que mudou nesta atualização
 
@@ -38,11 +42,13 @@ Os outros papéis de parede (botão 🖼️):
 **Novidades**
 - Prévia do resultado enquanto você digita
 - Botão ⌫ para apagar o último dígito, e a grade de botões completa (sem buraco)
-- Histórico salvo no navegador: clique numa conta para reutilizar o resultado, ou em "Limpar"
-- Botão 🖼️ para trocar o papel de parede entre as imagens da pasta `images`
-- Papéis de parede alinhados: no computador a arte aparece inteira, num quadro ao lado da calculadora, com uma versão desfocada dela no fundo; no celular ela ocupa a tela com o personagem centralizado
+- **Capas ilustradas:** a arte fica na parte de cima da calculadora, por trás do visor, e se dissolve nos botões. O fundo da página é a mesma arte, desfocada
+- Cada capa tem sua cor de destaque (rosa, verde do Tanjiro, azul do Giyu...) aplicada nos operadores e no `=`
+- Troque de capa pelo botão de imagem ou pelos pontinhos embaixo da calculadora
+- Histórico numa gaveta que desliza sobre o teclado (botão de relógio): clique numa conta para reutilizar o resultado, ou em "Limpar"
+- Ícones desenhados em SVG no lugar dos emojis
 - Imagem do Tanjiro e da Nezuko recortada (sem as bordas brancas e as varetas do pôster)
-- Tema e papel de parede ficam salvos para a próxima visita
+- Tema e capa ficam salvos para a próxima visita
 - Números no padrão brasileiro (`1.000.000`, `6,75`)
 - Visor mais legível, com fonte que diminui em contas longas
 - Teclado: números, `+ - * /`, `x`, `,` ou `.`, `%`, `Enter` ou `=`, `Backspace`, `Esc`/`Delete` para limpar
@@ -53,7 +59,7 @@ Os outros papéis de parede (botão 🖼️):
 - Soma, subtração, multiplicação e divisão (com prioridade correta: `2 + 3 × 4 = 14`)
 - Porcentagem e raiz quadrada
 - Números negativos (`5 × −3`)
-- Histórico salvo, tema claro/escuro e papéis de parede
+- Histórico salvo, tema claro/escuro e 5 capas ilustradas
 - Uso pelo mouse, toque ou teclado
 - Layout responsivo para celular e computador
 

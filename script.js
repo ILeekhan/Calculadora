@@ -14,14 +14,16 @@ const historyEmpty = document.getElementById("historyEmpty");
 const toastEl = document.getElementById("toast");
 
 const OPERATORS = ["+", "-", "*", "/"];
-// focus = ponto da imagem que deve ficar visível quando ela é cortada
+// Cada capa tem:
+//   focus  = ponto da arte que fica visível no recorte da capa
+//   accent = cor de destaque dos botões, combinando com a arte
 const WALLPAPERS = [
-    { src: "images/nezuko3.jpg", focus: "38% 40%" },
-    { src: "images/nezuko.jpg", focus: "60% 40%" },
-    { src: "images/nezuko2.jpg", focus: "30% 85%" },
-    { src: "images/tanjironezuko.jpg", focus: "40% 30%" },
-    { src: "images/tomioka.jpg", focus: "65% 45%" }
-];
+    { name: "Nezuko em chamas", src: "images/nezuko3.jpg", focus: "36% 30%", accent: "#ff4d6d" },
+    { name: "Nezuko rosa", src: "images/nezuko.jpg", focus: "70% 38%", accent: "#ec4899" },
+    { name: "Nezuko chibi", src: "images/nezuko2.jpg", focus: "35% 72%", accent: "#f472b6" },
+    { name: "Tanjiro e Nezuko", src: "images/tanjironezuko.jpg", focus: "40% 24%", accent: "#10b981" },
+    { name: "Giyu Tomioka", src: "images/tomioka.jpg", focus: "62% 40%", accent: "#3b82f6" }
+]
 const MAX_HISTORY = 20;
 const MAX_LENGTH = 40;
 
@@ -361,6 +363,7 @@ function renderHistory() {
             render();
             displayEl.textContent = formatNumber(result);
             expressionEl.textContent = prettyExpression(expression) + " =";
+            toggleHistory(false);
         });
 
         li.appendChild(button);
@@ -382,10 +385,11 @@ document.getElementById("clearHistory").addEventListener("click", () => {
    --------------------------------------------------------- */
 
 const themeBtn = document.getElementById("themeBtn");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
 
 function applyTheme() {
     document.body.classList.toggle("light", state.theme === "light");
-    themeBtn.textContent = state.theme === "light" ? "☀️" : "🌙";
+    metaTheme.content = state.theme === "light" ? "#f6f6f9" : "#0f1117";
 }
 
 themeBtn.addEventListener("click", () => {
@@ -394,33 +398,75 @@ themeBtn.addEventListener("click", () => {
     applyTheme();
 });
 
-const artEl = document.getElementById("art");
-const artImg = document.getElementById("artImg");
+/* ---------------------------------------------------------
+   CAPAS (a arte fica dentro da calculadora)
+   --------------------------------------------------------- */
+
+const calculatorEl = document.querySelector(".calculator");
+const dotsEl = document.getElementById("dots");
+
+WALLPAPERS.forEach((wallpaper, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.title = wallpaper.name;
+    dot.setAttribute("aria-label", `Capa: ${wallpaper.name}`);
+    dot.addEventListener("click", () => setWallpaper(index));
+    dotsEl.appendChild(dot);
+});
 
 function applyWallpaper() {
     const index = ((state.wallpaper % WALLPAPERS.length) + WALLPAPERS.length) % WALLPAPERS.length;
-    const { src, focus } = WALLPAPERS[index];
+    const { src, focus, accent } = WALLPAPERS[index];
     const root = document.documentElement.style;
 
-    // pré-carrega a imagem para a troca não piscar
+    [...dotsEl.children].forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+        dot.setAttribute("aria-current", i === index ? "true" : "false");
+    });
+
+    // pré-carrega a imagem para a troca ser suave, sem piscar
+    calculatorEl.classList.add("swapping");
     const preload = new Image();
-    preload.onload = () => {
-        root.setProperty("--wallpaper", `url("${src}")`);
-        root.setProperty("--focus", focus);
-        artImg.src = src;
-        artEl.classList.toggle("landscape", preload.naturalWidth > preload.naturalHeight);
-        artEl.classList.remove("swapping");
+    preload.onload = preload.onerror = () => {
+        setTimeout(() => {
+            root.setProperty("--wallpaper", `url("${src}")`);
+            root.setProperty("--focus", focus);
+            root.setProperty("--accent", accent);
+            calculatorEl.classList.remove("swapping");
+        }, 180);
     };
-    artEl.classList.add("swapping");
     preload.src = src;
 }
 
-document.getElementById("wallpaperBtn").addEventListener("click", () => {
-    state.wallpaper = (state.wallpaper + 1) % WALLPAPERS.length;
+function setWallpaper(index) {
+    if (index === state.wallpaper) return;
+    state.wallpaper = index;
     storage.set("calc-wallpaper", state.wallpaper);
     applyWallpaper();
-    showToast(`Papel de parede ${state.wallpaper + 1} de ${WALLPAPERS.length}`);
+    showToast(WALLPAPERS[index].name);
+}
+
+document.getElementById("wallpaperBtn").addEventListener("click", () => {
+    setWallpaper((state.wallpaper + 1) % WALLPAPERS.length);
 });
+
+/* ---------------------------------------------------------
+   GAVETA DO HISTÓRICO
+   --------------------------------------------------------- */
+
+const historyPanel = document.getElementById("historyPanel");
+const historyBtn = document.getElementById("historyBtn");
+
+function toggleHistory(open = !historyPanel.classList.contains("open")) {
+    historyPanel.classList.toggle("open", open);
+    historyPanel.inert = !open;
+    historyBtn.setAttribute("aria-expanded", String(open));
+    historyBtn.setAttribute("aria-label", open ? "Fechar histórico" : "Abrir histórico");
+}
+
+historyBtn.addEventListener("click", () => toggleHistory());
+document.getElementById("closeHistory").addEventListener("click", () => toggleHistory(false));
 
 /* ---------------------------------------------------------
    EVENTOS: CLIQUE E TECLADO
@@ -475,6 +521,11 @@ document.addEventListener("keydown", (event) => {
     let key = event.key;
     if (key === ",") key = ".";
     if (key === "x" || key === "X") key = "*";
+
+    if (key === "Escape" && historyPanel.classList.contains("open")) {
+        toggleHistory(false);
+        return;
+    }
 
     if (keyMap[key]) {
         event.preventDefault();
