@@ -27,11 +27,6 @@ body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
     background-color: #111827;
-    background-image: url("images/nezuko3.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
@@ -39,22 +34,85 @@ body {
     align-items: center;
     padding: 20px;
     color: var(--text);
+}
+
+/* ---------- PAPEL DE PAREDE ---------- */
+
+/* camada fixa (funciona também no iPhone, que ignora background-attachment: fixed) */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: #111827;
+    background-image: var(--wallpaper, url("images/nezuko3.jpg"));
+    background-size: cover;
+    background-position: var(--focus, center);
+    background-repeat: no-repeat;
     transition: background-image 0.4s ease;
 }
 
 /* leve escurecimento para o vidro ficar legível em qualquer papel de parede */
-body::before {
+.backdrop::after {
     content: "";
-    position: fixed;
+    position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
-    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
+}
+
+.layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    width: 100%;
+}
+
+/* arte inteira ao lado da calculadora (só em telas largas) */
+.art {
+    display: none;
+    margin: 0;
+}
+
+.art img {
+    display: block;
+    height: min(88vh, 760px);
+    width: auto;
+    max-width: min(46vw, 560px);
+    object-fit: cover;
+    object-position: var(--focus, center);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease;
+}
+
+/* imagem deitada: mostra mais largura */
+.art.landscape img {
+    max-width: min(52vw, 820px);
+}
+
+.art.swapping img {
+    opacity: 0;
+}
+
+@media (min-width: 900px) and (min-height: 560px) {
+    .art {
+        display: block;
+        animation: fade 0.6s ease;
+    }
+
+    /* no computador o fundo vira um desfoque da própria arte */
+    .backdrop {
+        inset: -60px;
+        filter: blur(36px) saturate(130%) brightness(0.75);
+    }
 }
 
 /* ---------- CALCULADORA ---------- */
 
 .calculator {
     position: relative;
+    flex: 0 1 380px;
     width: 100%;
     max-width: 380px;
     padding: 22px;
@@ -332,6 +390,10 @@ button:focus-visible {
 
 /* ---------- TEMA CLARO ---------- */
 
+body.light .backdrop::after {
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.35));
+}
+
 body.light {
     --glass: rgba(255, 255, 255, 0.6);
     --glass-border: rgba(17, 24, 39, 0.1);
@@ -382,12 +444,18 @@ body.light .key.equals {
 @media (max-width: 480px) {
     body {
         padding: 12px;
-        background-attachment: scroll;
     }
 
     .calculator {
         padding: 16px;
         border-radius: 20px;
+        background: rgba(17, 24, 39, 0.42);
+        backdrop-filter: blur(7px) saturate(140%);
+        -webkit-backdrop-filter: blur(7px) saturate(140%);
+    }
+
+    body.light .calculator {
+        background: rgba(255, 255, 255, 0.5);
     }
 
     h1 {

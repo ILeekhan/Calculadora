@@ -14,12 +14,13 @@ const historyEmpty = document.getElementById("historyEmpty");
 const toastEl = document.getElementById("toast");
 
 const OPERATORS = ["+", "-", "*", "/"];
+// focus = ponto da imagem que deve ficar visível quando ela é cortada
 const WALLPAPERS = [
-    "images/nezuko3.jpg",
-    "images/nezuko.jpg",
-    "images/nezuko2.jpg",
-    "images/tanjironezuko.jpg",
-    "images/tomioka.jpg"
+    { src: "images/nezuko3.jpg", focus: "38% 40%" },
+    { src: "images/nezuko.jpg", focus: "60% 40%" },
+    { src: "images/nezuko2.jpg", focus: "30% 85%" },
+    { src: "images/tanjironezuko.jpg", focus: "40% 30%" },
+    { src: "images/tomioka.jpg", focus: "65% 45%" }
 ];
 const MAX_HISTORY = 20;
 const MAX_LENGTH = 40;
@@ -393,9 +394,25 @@ themeBtn.addEventListener("click", () => {
     applyTheme();
 });
 
+const artEl = document.getElementById("art");
+const artImg = document.getElementById("artImg");
+
 function applyWallpaper() {
     const index = ((state.wallpaper % WALLPAPERS.length) + WALLPAPERS.length) % WALLPAPERS.length;
-    document.body.style.backgroundImage = `url("${WALLPAPERS[index]}")`;
+    const { src, focus } = WALLPAPERS[index];
+    const root = document.documentElement.style;
+
+    // pré-carrega a imagem para a troca não piscar
+    const preload = new Image();
+    preload.onload = () => {
+        root.setProperty("--wallpaper", `url("${src}")`);
+        root.setProperty("--focus", focus);
+        artImg.src = src;
+        artEl.classList.toggle("landscape", preload.naturalWidth > preload.naturalHeight);
+        artEl.classList.remove("swapping");
+    };
+    artEl.classList.add("swapping");
+    preload.src = src;
 }
 
 document.getElementById("wallpaperBtn").addEventListener("click", () => {

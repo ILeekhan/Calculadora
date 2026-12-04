@@ -21,6 +21,10 @@ Tema claro com outro papel de parede:
 
 ![Tema claro](docs/screenshots/depois-tema-claro.png)
 
+Os outros papéis de parede (botão 🖼️):
+
+![Papéis de parede](docs/screenshots/depois-papeis-de-parede.png)
+
 ## O que mudou nesta atualização
 
 **Correções**
@@ -36,6 +40,8 @@ Tema claro com outro papel de parede:
 - Botão ⌫ para apagar o último dígito, e a grade de botões completa (sem buraco)
 - Histórico salvo no navegador: clique numa conta para reutilizar o resultado, ou em "Limpar"
 - Botão 🖼️ para trocar o papel de parede entre as imagens da pasta `images`
+- Papéis de parede alinhados: no computador a arte aparece inteira, num quadro ao lado da calculadora, com uma versão desfocada dela no fundo; no celular ela ocupa a tela com o personagem centralizado
+- Imagem do Tanjiro e da Nezuko recortada (sem as bordas brancas e as varetas do pôster)
 - Tema e papel de parede ficam salvos para a próxima visita
 - Números no padrão brasileiro (`1.000.000`, `6,75`)
 - Visor mais legível, com fonte que diminui em contas longas
