@@ -1,22 +1,29 @@
 /* =========================================================
    CALCULADORA PRO — ESTILOS
+   A arte de cada capa fica dentro da própria calculadora e
+   a cor de destaque (--accent) muda junto com ela.
    ========================================================= */
 
 :root {
-    --glass: rgba(17, 24, 39, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --screen: rgba(3, 7, 18, 0.6);
-    --text: #f9fafb;
-    --muted: rgba(249, 250, 251, 0.65);
-    --key: rgba(255, 255, 255, 0.1);
-    --key-hover: rgba(255, 255, 255, 0.2);
-    --fn: rgba(148, 163, 184, 0.28);
-    --op: rgba(37, 99, 235, 0.6);
-    --op-hover: rgba(37, 99, 235, 0.85);
     --accent: #ff4d6d;
-    --accent-hover: #ff2e55;
+    --wallpaper: url("images/nezuko3.jpg");
+    --focus: 38% 35%;
+
+    --base: #0f1117;
+    --card: color-mix(in srgb, var(--accent) 7%, var(--base));
+    --text: #f8fafc;
+    --muted: rgba(248, 250, 252, 0.62);
+    --line: rgba(255, 255, 255, 0.08);
+    --key: rgba(255, 255, 255, 0.06);
+    --key-hover: rgba(255, 255, 255, 0.11);
+    --fn: rgba(255, 255, 255, 0.12);
+    --fn-hover: rgba(255, 255, 255, 0.18);
+    --op-bg: color-mix(in srgb, var(--accent) 20%, transparent);
+    --op-bg-hover: color-mix(in srgb, var(--accent) 32%, transparent);
+    --op-text: color-mix(in srgb, var(--accent) 70%, white);
+    --display-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     --error: #ff8fa3;
-    --radius: 16px;
+    --radius: 18px;
 }
 
 * {
@@ -25,104 +32,91 @@
 
 body {
     margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background-color: #111827;
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 24px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--base);
     color: var(--text);
 }
 
-/* ---------- PAPEL DE PAREDE ---------- */
+/* ---------- FUNDO DA PÁGINA: a mesma arte, desfocada ---------- */
 
-/* camada fixa (funciona também no iPhone, que ignora background-attachment: fixed) */
 .backdrop {
     position: fixed;
-    inset: 0;
+    inset: -80px;
     z-index: -1;
-    background-color: #111827;
-    background-image: var(--wallpaper, url("images/nezuko3.jpg"));
+    background-image: var(--wallpaper);
     background-size: cover;
-    background-position: var(--focus, center);
-    background-repeat: no-repeat;
-    transition: background-image 0.4s ease;
-}
-
-/* leve escurecimento para o vidro ficar legível em qualquer papel de parede */
-.backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
-}
-
-.layout {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 48px;
-    width: 100%;
-}
-
-/* arte inteira ao lado da calculadora (só em telas largas) */
-.art {
-    display: none;
-    margin: 0;
-}
-
-.art img {
-    display: block;
-    height: min(88vh, 760px);
-    width: auto;
-    max-width: min(46vw, 560px);
-    object-fit: cover;
-    object-position: var(--focus, center);
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    transition: opacity 0.3s ease;
-}
-
-/* imagem deitada: mostra mais largura */
-.art.landscape img {
-    max-width: min(52vw, 820px);
-}
-
-.art.swapping img {
-    opacity: 0;
-}
-
-@media (min-width: 900px) and (min-height: 560px) {
-    .art {
-        display: block;
-        animation: fade 0.6s ease;
-    }
-
-    /* no computador o fundo vira um desfoque da própria arte */
-    .backdrop {
-        inset: -60px;
-        filter: blur(36px) saturate(130%) brightness(0.75);
-    }
+    background-position: center;
+    filter: blur(48px) saturate(140%) brightness(0.55);
+    transition: background-image 0.5s ease;
 }
 
 /* ---------- CALCULADORA ---------- */
 
 .calculator {
     position: relative;
-    flex: 0 1 380px;
     width: 100%;
     max-width: 380px;
-    padding: 22px;
-    border-radius: 24px;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    animation: fade 0.5s ease;
+    border-radius: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 8px rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+    animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: background 0.5s ease;
+}
+
+/* ---------- CAPA ---------- */
+
+.cover {
+    position: relative;
+    height: 290px;
+    padding: 20px 22px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+}
+
+/* a arte */
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--wallpaper);
+    background-size: cover;
+    background-position: var(--focus);
+    transition: opacity 0.35s ease, transform 0.6s ease;
+}
+
+/* degradê: escurece o topo (ícones) e dissolve a arte no corpo da calculadora */
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0) 28%,
+            rgba(0, 0, 0, 0) 40%,
+            color-mix(in srgb, var(--card) 70%, transparent) 72%,
+            var(--card) 100%);
+    transition: background 0.5s ease;
+}
+
+.calculator.swapping .cover::before {
+    opacity: 0;
+    transform: scale(1.04);
 }
 
 /* ---------- TOPO ---------- */
@@ -136,87 +130,106 @@ body {
 
 h1 {
     margin: 0;
-    font-size: 22px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+h1 span {
+    color: var(--op-text);
     font-weight: 700;
-    letter-spacing: 0.3px;
 }
 
 .top-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
 }
 
 .icon-btn {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
     border-radius: 12px;
-    border: 1px solid var(--glass-border);
-    background: var(--key);
-    font-size: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 17, 23, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
     cursor: pointer;
     transition: background 0.2s, transform 0.15s;
 }
 
-.icon-btn:hover {
-    background: var(--key-hover);
+.icon-btn:hover,
+.icon-btn[aria-expanded="true"] {
+    background: rgba(15, 17, 23, 0.6);
 }
 
 .icon-btn:active {
     transform: scale(0.92);
 }
 
-/* ---------- TELA ---------- */
-
-.screen {
-    margin: 18px 0;
-    padding: 14px 18px;
-    min-height: 118px;
-    border-radius: var(--radius);
-    background: var(--screen);
-    border: 1px solid var(--glass-border);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-end;
-    gap: 4px;
-    overflow: hidden;
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.expression {
+.icon-sun {
+    display: none;
+}
+
+/* ---------- VISOR (sobre a capa) ---------- */
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    min-height: 104px;
+    justify-content: flex-end;
+}
+
+.expression,
+.preview {
     min-height: 20px;
     font-size: 15px;
     color: var(--muted);
-    word-break: break-all;
+    text-shadow: var(--display-shadow);
     text-align: right;
+    word-break: break-all;
 }
 
 .display {
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1.1;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -1px;
     text-align: right;
     word-break: break-all;
     font-variant-numeric: tabular-nums;
+    text-shadow: var(--display-shadow);
     transition: font-size 0.15s;
 }
 
 .display.shrink {
-    font-size: 30px;
+    font-size: 38px;
 }
 
 .display.shrink-more {
-    font-size: 22px;
+    font-size: 26px;
 }
 
 .display.error {
-    font-size: 20px;
+    font-size: 21px;
+    font-weight: 500;
     color: var(--error);
-}
-
-.preview {
-    min-height: 20px;
-    font-size: 16px;
-    color: var(--muted);
 }
 
 .shake {
@@ -225,6 +238,11 @@ h1 {
 
 /* ---------- TECLADO ---------- */
 
+.keypad-area {
+    position: relative;
+    padding: 6px 22px 0;
+}
+
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -232,9 +250,9 @@ h1 {
 }
 
 .key {
-    height: 62px;
+    height: 60px;
     border-radius: var(--radius);
-    border: 1px solid var(--glass-border);
+    border: 1px solid var(--line);
     background: var(--key);
     color: var(--text);
     font-size: 22px;
@@ -242,7 +260,7 @@ h1 {
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: background 0.15s, transform 0.1s;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.2s;
 }
 
 .key:hover {
@@ -256,41 +274,72 @@ h1 {
 
 .key.fn {
     background: var(--fn);
+    font-size: 19px;
+}
+
+.key.fn:hover {
+    background: var(--fn-hover);
 }
 
 .key.op {
-    background: var(--op);
+    background: var(--op-bg);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--op-text);
     font-size: 26px;
 }
 
 .key.op:hover {
-    background: var(--op-hover);
+    background: var(--op-bg-hover);
 }
 
 .key.equals {
     background: var(--accent);
-    font-size: 26px;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(255, 77, 109, 0.45);
+    border-color: transparent;
+    color: #fff;
+    font-size: 28px;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .key.equals:hover {
-    background: var(--accent-hover);
+    background: color-mix(in srgb, var(--accent) 85%, white);
 }
 
 button:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--op-text);
     outline-offset: 2px;
 }
 
-/* ---------- HISTÓRICO ---------- */
+/* ---------- HISTÓRICO (gaveta sobre o teclado) ---------- */
 
 .history {
-    margin-top: 18px;
+    position: absolute;
+    inset: 0 12px 0;
     padding: 14px 16px;
-    border-radius: var(--radius);
-    background: var(--screen);
-    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--card) 94%, white);
+    border: 1px solid var(--line);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* com a gaveta aberta o teclado some por baixo dela */
+.buttons {
+    transition: opacity 0.25s ease;
+}
+
+.keypad-area:has(.history.open) .buttons {
+    opacity: 0;
+}
+
+.history.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
 }
 
 .history-header {
@@ -303,6 +352,12 @@ button:focus-visible {
 .history h2 {
     margin: 0;
     font-size: 16px;
+    font-weight: 600;
+}
+
+.history-actions {
+    display: flex;
+    gap: 4px;
 }
 
 .link-btn {
@@ -310,9 +365,10 @@ button:focus-visible {
     background: none;
     color: var(--muted);
     font-size: 13px;
+    font-family: inherit;
     cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 6px;
+    padding: 5px 8px;
+    border-radius: 8px;
 }
 
 .link-btn:hover {
@@ -324,8 +380,8 @@ button:focus-visible {
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: 150px;
     overflow-y: auto;
+    flex: 1;
 }
 
 .history-item {
@@ -334,9 +390,9 @@ button:focus-visible {
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding: 7px 8px;
+    padding: 9px 10px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: none;
     color: var(--text);
     font-family: inherit;
@@ -355,15 +411,47 @@ button:focus-visible {
 }
 
 .history-result {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     white-space: nowrap;
+    color: var(--op-text);
 }
 
 .history-empty {
-    margin: 4px 0 0;
-    font-size: 13px;
+    margin: auto 0;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
     color: var(--muted);
+}
+
+/* ---------- INDICADOR DE CAPAS ---------- */
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 0 18px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--fn-hover);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dot:hover {
+    background: var(--muted);
+}
+
+.dot.active {
+    width: 22px;
+    background: var(--accent);
 }
 
 /* ---------- AVISO (TOAST) ---------- */
@@ -375,7 +463,7 @@ button:focus-visible {
     transform: translate(-50%, 20px);
     padding: 10px 18px;
     border-radius: 999px;
-    background: rgba(17, 24, 39, 0.9);
+    background: rgba(15, 17, 23, 0.92);
     color: #fff;
     font-size: 14px;
     opacity: 0;
@@ -390,39 +478,56 @@ button:focus-visible {
 
 /* ---------- TEMA CLARO ---------- */
 
-body.light .backdrop::after {
-    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.35));
-}
-
 body.light {
-    --glass: rgba(255, 255, 255, 0.6);
-    --glass-border: rgba(17, 24, 39, 0.1);
-    --screen: rgba(255, 255, 255, 0.75);
-    --text: #111827;
-    --muted: rgba(17, 24, 39, 0.6);
-    --key: rgba(255, 255, 255, 0.7);
-    --key-hover: rgba(255, 255, 255, 0.95);
-    --fn: rgba(203, 213, 225, 0.85);
-    --op: rgba(37, 99, 235, 0.85);
-    --op-hover: rgba(29, 78, 216, 1);
-    --error: #d6264b;
+    --base: #f6f6f9;
+    --card: color-mix(in srgb, var(--accent) 5%, #ffffff);
+    --text: #14161f;
+    --muted: rgba(20, 22, 31, 0.58);
+    --line: rgba(20, 22, 31, 0.07);
+    --key: rgba(20, 22, 31, 0.04);
+    --key-hover: rgba(20, 22, 31, 0.08);
+    --fn: rgba(20, 22, 31, 0.08);
+    --fn-hover: rgba(20, 22, 31, 0.13);
+    --op-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+    --op-bg-hover: color-mix(in srgb, var(--accent) 24%, transparent);
+    --op-text: color-mix(in srgb, var(--accent) 80%, black);
+    --display-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+    --error: #c81e45;
 }
 
-body.light .key.op,
-body.light .key.equals {
-    color: #fff;
+body.light .backdrop {
+    filter: blur(48px) saturate(120%) brightness(1.15) opacity(0.6);
+}
+
+body.light .history {
+    background: #fff;
+    box-shadow: 0 -10px 40px rgba(20, 22, 31, 0.12);
+}
+
+body.light .calculator {
+    box-shadow:
+        0 30px 70px rgba(20, 22, 31, 0.25),
+        0 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+body.light .icon-moon {
+    display: none;
+}
+
+body.light .icon-sun {
+    display: block;
 }
 
 /* ---------- ANIMAÇÕES ---------- */
 
-@keyframes fade {
+@keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(24px) scale(0.98);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
     }
 }
 
@@ -439,6 +544,31 @@ body.light .key.equals {
     }
 }
 
+/* no computador o aviso aparece no topo, longe da calculadora */
+@media (min-width: 481px) {
+    .toast {
+        top: 16px;
+        bottom: auto;
+        transform: translate(-50%, -20px);
+    }
+}
+
+/* ---------- TELAS BAIXAS (notebook) ---------- */
+
+@media (max-height: 760px) and (min-width: 481px) {
+    .cover {
+        height: 250px;
+    }
+
+    .key {
+        height: 54px;
+    }
+
+    .dots {
+        padding: 12px 0 14px;
+    }
+}
+
 /* ---------- CELULAR ---------- */
 
 @media (max-width: 480px) {
@@ -447,35 +577,27 @@ body.light .key.equals {
     }
 
     .calculator {
-        padding: 16px;
-        border-radius: 20px;
-        background: rgba(17, 24, 39, 0.42);
-        backdrop-filter: blur(7px) saturate(140%);
-        -webkit-backdrop-filter: blur(7px) saturate(140%);
+        border-radius: 28px;
     }
 
-    body.light .calculator {
-        background: rgba(255, 255, 255, 0.5);
+    .cover {
+        height: 300px;
+        padding: 18px 18px 12px;
     }
 
-    h1 {
-        font-size: 19px;
-    }
-
-    .display {
-        font-size: 34px;
-    }
-
-    .key {
-        height: 56px;
-        font-size: 20px;
+    .keypad-area {
+        padding: 4px 16px 0;
     }
 
     .buttons {
-        gap: 8px;
+        gap: 9px;
     }
 
-    .history ul {
-        max-height: 110px;
+    .key {
+        height: 58px;
+    }
+
+    .display {
+        font-size: 48px;
     }
 }
